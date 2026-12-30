@@ -1,6 +1,6 @@
 # Kerb
 
-Plan your run. A private Android app for drawing and measuring running routes on satellite, hybrid and plain maps.
+Plan your run. An Android app for drawing and measuring running routes on satellite, hybrid and plain maps.
 
 ## Build
 
@@ -18,7 +18,16 @@ Serve this folder and open the tests page in a browser. Each line should start w
 
 Then go to http://127.0.0.1:8000/tests/index.html
 
-## Before making this public
+## Install
 
-- Satellite pictures come from Google's open tile server, which is not an official service. Replace it.
-- Map credits are off. Turn on `MAP_CREDITS` in `app/src/main/assets/www/js/app.js` and list the map makers in the app.
+Download the `.apk` from the latest release and open it on your phone. Kerb checks for new versions in Settings.
+
+## Maps and data
+
+- Plain map, search and routes: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with routing by FOSSGIS
+- Satellite and hybrid: Google and its picture suppliers. This uses Google's open tile server, which is not an official service and may stop working.
+- Backup satellite and hybrid, with your own free key: © Mapbox, © OpenStreetMap contributors, © Maxar
+- Hills: [Open-Meteo](https://open-meteo.com/) and Copernicus
+- Map display: Leaflet. Font: Inter. Their licences are in the app's `lib/leaflet` and `fonts` folders.
+
+Kerb is not connected with or approved by any of them.

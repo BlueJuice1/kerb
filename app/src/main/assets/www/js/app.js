@@ -22,7 +22,7 @@ function toast(text, label, act, ms = 5000) {
 
 // ---------- map ----------
 const map = L.map('map', { zoomControl: false, attributionControl: false, doubleClickZoom: false, minZoom: 3, maxZoom: 20, zoomSnap: .5, worldCopyJump: true });
-// Off because this copy is private. Turn on before sharing the app: Google, Mapbox and OpenStreetMap all ask for it.
+// Shows a credit on the satellite and hybrid maps. Credits are in README.md.
 const MAP_CREDITS = false;
 const CREDITS = { google: 'Google', mapbox: '© Mapbox © OpenStreetMap © Maxar' }, NAMES = { google: 'Google', mapbox: 'Mapbox' };
 const NO_ROADS = 'Road and place names are not loading. Check your connection, then tap Hybrid again.';
@@ -335,7 +335,7 @@ function routeSheet(id) {
 
 let update = null;
 async function checkUpdate(loud) {
-  if (!app.repo) { if (loud) toast('Updates start working once Kerb is on GitHub.'); return; }
+  if (!app.repo) { if (loud) toast('This copy of Kerb cannot check for updates.'); return; }
   const seen = store.cache.get('update');
   if (!loud && seen && Date.now() - seen.when < 6 * 3600e3) update = seen.rel;
   else try { update = await svc.latestRelease(app.repo); store.cache.set('update', { when: Date.now(), rel: update }); } catch { if (loud) toast('Could not check for updates. Try again later.'); return; }

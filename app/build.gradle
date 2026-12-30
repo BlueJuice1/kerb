@@ -14,8 +14,8 @@ android {
         targetSdk 35
         versionCode parts[0] * 10000 + parts[1] * 100 + parts[2]
         versionName ver
-        // Filled in on GitHub, for example "owner/kerb". Empty means no update checks.
-        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: ''}\""
+        // Where Kerb looks for its own updates.
+        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: 'BlueJuice1/kerb'}\""
     }
     buildFeatures { buildConfig true }
     buildTypes {
