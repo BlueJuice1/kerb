@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://mt1.google.com https://api.mapbox.com; connect-src https://routing.openstreetmap.de https://nominatim.openstreetmap.org https://api.open-meteo.com https://api.github.com https://api.mapbox.com">
+<title>Kerb</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<div id="intro">
+  <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-20 170L410 110M-20 610L410 560M-20 760L410 716M70 -20L40 870M330 -20L300 420L370 870" stroke="#1F1F1F" stroke-width="10"/>
+    <path class="i1" d="M154.2 880V342.5" stroke="#5FD488" stroke-width="14.5"/>
+    <path class="i2" d="M179.7 880V342.5" stroke="#5FD488" stroke-width="14.5"/>
+    <path class="i3" d="M572.4 895L205.2 385L235.8 342.5" stroke="#fff" stroke-width="18.7"/>
+  </svg>
+  <div class="iw"><b>Kerb</b><span>Plan your run</span></div>
+</div>
+<div id="app" class="closed">
+<h1 class="sr">Kerb, plan your run</h1>
+<main id="stage">
+  <div id="map" aria-label="Map. Tap to add points to your route."></div>
+  <div id="top">
+    <span class="logo" data-logo></span>
+    <div class="seg" id="seg-base" role="group" aria-label="Map type"><button data-v="satellite">Satellite</button><button data-v="hybrid">Hybrid</button><button data-v="map">Map</button></div>
+  </div>
+  <form id="search" hidden>
+    <div class="searchbar"><button type="submit" aria-label="Search" data-i="search"></button><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search for a place" placeholder="Search for a place"><button type="button" id="q-close" aria-label="Close search" data-i="clear"></button></div>
+    <div id="results" aria-live="polite"></div>
+  </form>
+  <div id="dock">
+    <div id="tools">
+      <button id="t-search" aria-label="Search for a place" data-i="search"></button>
+      <button id="t-fit" aria-label="Fit route on screen" data-i="fit"></button>
+      <button id="t-locate" aria-label="Go to my location" data-i="locate"></button>
+    </div>
+    <p id="credit" hidden></p>
+    <section id="panel">
+      <div id="p-main">
+        <div class="plan">
+          <div id="ready"><h2></h2><p class="soft"></p></div>
+          <div class="dist" id="dist"><div class="big" aria-live="polite"><span id="d-val">0</span><small id="d-unit">m</small></div></div>
+          <button class="cta" id="b-back"></button>
+        </div>
+        <div class="acts" id="acts"><button id="b-mode"></button><button id="b-undo" aria-label="Undo" data-i="undo"></button><button id="b-redo" aria-label="Redo" data-i="redo"></button><button id="b-clear" aria-label="Clear route" data-i="clear"></button><button id="b-hill" aria-label="Show hills" data-i="hill"></button><button id="b-save" aria-label="Save route" data-i="save"></button></div>
+      </div>
+      <div id="p-elev" hidden>
+        <div class="head"><h2>Hills</h2><button class="sq" data-close aria-label="Close hills" data-i="clear"></button></div>
+        <div id="chart"></div>
+        <div class="stats" id="e-stats"></div>
+        <p class="soft note" id="e-note"></p>
+      </div>
+      <form id="p-save" hidden>
+        <div class="head"><h2>Save route</h2><button type="button" class="sq" data-close aria-label="Close" data-i="clear"></button></div>
+        <label class="soft">Route name<input id="s-name" maxlength="80" autocomplete="off"></label>
+        <button class="cta" data-i="save">Save route</button>
+        <button type="button" class="plain" id="s-new" hidden>Save as a new route</button>
+      </form>
+    </section>
+  </div>
+  <div id="menu" role="dialog" aria-label="Route options" hidden></div>
+</main>
+<section id="page" hidden></section>
+<nav id="nav" aria-label="Main"><button data-n="map"><span data-i="map"></span>Map</button><button data-n="routes"><span data-i="routes"></span>Routes</button><button data-n="settings"><span data-i="gear"></span>Settings</button></nav>
+<div id="scrim" hidden></div>
+<form id="sheet" role="dialog" aria-label="Route options" hidden></form>
+<div id="toast" role="status" hidden></div>
+</div>
+<script src="lib/leaflet/leaflet.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

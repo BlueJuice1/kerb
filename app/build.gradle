@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+
+// version.txt is the one place the version is set. 1.2.3 becomes code 10203.
+def ver = rootProject.file('version.txt').text.trim()
+def parts = ver.tokenize('.')*.toInteger()
+
+android {
+    namespace 'app.kerb.runmapper'
+    compileSdk 35
+    buildToolsVersion '35.0.1'
+    defaultConfig {
+        applicationId 'app.kerb.runmapper'
+        minSdk 26
+        targetSdk 35
+        versionCode parts[0] * 10000 + parts[1] * 100 + parts[2]
+        versionName ver
+        // Filled in on GitHub, for example "owner/kerb". Empty means no update checks.
+        buildConfigField 'String', 'REPO', "\"${System.getenv('GITHUB_REPOSITORY') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        // Locked down like a finished app. Set KERB_DEVTOOLS=1 only for a build that needs inspecting.
+        debug { applicationIdSuffix '.debug'; debuggable System.getenv('KERB_DEVTOOLS') == '1' }
+        release { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
